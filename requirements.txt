@@ -1,0 +1,58 @@
+# MisinfoGuard – Requirements
+# Install: pip install -r requirements.txt
+
+# ── Core ML/DL ───────────────────────────────────────────────────────────────
+numpy>=1.26.4
+pandas>=2.2.2
+scikit-learn>=1.5.0
+torch>=2.2.0
+transformers>=4.40.0
+
+# ── NLP ──────────────────────────────────────────────────────────────────────
+nltk>=3.9
+spacy>=3.8.2
+# After install run: python -m spacy download en_core_web_sm
+gensim>=4.3.3
+textblob>=0.17.1
+vaderSentiment>=3.3.2
+
+# ── Fact Verification Agent (NEW) ────────────────────────────────────────────
+SPARQLWrapper>=2.0.0          # Wikidata + DBpedia knowledge graph queries
+duckduckgo-search>=4.1.0      # Live web search – no API key needed
+rank-bm25>=0.2.2              # BM25 evidence pre-ranking
+
+# URL scraping (for analyze_url)
+newspaper3k>=0.2.8            # Primary article extractor
+trafilatura>=1.6.0            # Fallback article extractor
+lxml>=5.2.1                   # HTML parser (also used by beautifulsoup4)
+beautifulsoup4>=4.12.3        # Last-resort scraping fallback
+
+# ── Data Processing ───────────────────────────────────────────────────────────
+openpyxl>=3.1.5
+
+# ── Visualization ────────────────────────────────────────────────────────────
+matplotlib>=3.9.0
+seaborn>=0.13.2
+plotly>=5.22.0
+wordcloud>=1.9.3
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+streamlit>=1.38.0
+flask>=3.1.0
+fastapi>=0.115.0
+uvicorn>=0.30.6
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.5
+python-dotenv>=1.0.1
+pyyaml>=6.0.2
+requests>=2.32.3
+
+# ── Explainability ────────────────────────────────────────────────────────────
+shap>=0.46.0
+
+# ── Database ─────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.31
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.2.2

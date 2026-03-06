@@ -1,0 +1,61 @@
+# Project Configuration
+
+# Paths
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  models_dir: "models"
+  results: "results"
+  logs: "logs"
+
+# Data Sources
+datasets:
+  liar: "data/raw/liar"
+  isot: "data/raw/isot"
+  semeval: "data/raw/semeval_propaganda"
+  allsides: "data/raw/allsides"
+  goemotions: "data/raw/goemotions"
+  nrc_lexicon: "data/external/nrc_lexicon"
+
+# Model Parameters
+model_params:
+  fake_news:
+    type: "bert-base-uncased"
+    max_length: 512
+    batch_size: 16
+    learning_rate: 2e-5
+    epochs: 3
+  
+  propaganda:
+    type: "roberta-base"
+    max_length: 256
+    batch_size: 8
+    learning_rate: 3e-5
+    epochs: 5
+  
+  bias:
+    type: "distilbert-base-uncased"
+    max_length: 512
+    batch_size: 16
+    learning_rate: 2e-5
+    epochs: 3
+
+# Fusion Weights
+fusion:
+  fake_news_weight: 0.30
+  propaganda_weight: 0.25
+  bias_weight: 0.15
+  emotion_weight: 0.15
+  ai_detection_weight: 0.15
+
+# Thresholds
+thresholds:
+  credibility_low: 30
+  credibility_medium: 60
+  credibility_high: 80
+  
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
